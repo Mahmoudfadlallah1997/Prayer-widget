@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:padding="10dp">
+
+    <ImageView
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:layout_gravity="bottom|left"
+        android:importantForAccessibility="no"
+        android:src="@drawable/rose" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Row 1: English day (far left) | countdown | Arabic day (far right) -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/star"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/star" />
+
+            <TextView
+                android:id="@+id/day_ar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginRight="5dp"
+                android:layout_toLeftOf="@id/star"
+                android:textDirection="rtl"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+
+            <TextView
+                android:id="@+id/day_en"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:textDirection="ltr"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+
+            <Chronometer
+                android:id="@+id/countdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:textDirection="rtl"
+                android:textSize="12sp"
+                android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+        </RelativeLayout>
+
+        <!-- Row 2: Gregorian (far left) | Hijri (far right) -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/date_hijri"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:textDirection="rtl"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+
+            <TextView
+                android:id="@+id/date_greg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:textDirection="rtl"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+        </RelativeLayout>
+
+        <!-- Row 3: prayers (Fajr far right ... Isha far left) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="2dp"
+            android:layout_weight="2.1"
+            android:layoutDirection="ltr"
+            android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp">
+
+            <ProgressBar
+                android:id="@+id/tube_isha"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="false"
+                android:max="1000"
+                android:minHeight="0dp"
+                android:progressDrawable="@drawable/tube_prayer"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/name_isha"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="11sp"
+                    android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+
+                <TextView
+                    android:id="@+id/time_isha"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp">
+
+            <ProgressBar
+                android:id="@+id/tube_maghrib"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="false"
+                android:max="1000"
+                android:minHeight="0dp"
+                android:progressDrawable="@drawable/tube_prayer"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/name_maghrib"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="11sp"
+                    android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+
+                <TextView
+                    android:id="@+id/time_maghrib"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp">
+
+            <ProgressBar
+                android:id="@+id/tube_asr"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="false"
+                android:max="1000"
+                android:minHeight="0dp"
+                android:progressDrawable="@drawable/tube_prayer"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/name_asr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="11sp"
+                    android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+
+                <TextView
+                    android:id="@+id/time_asr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp">
+
+            <ProgressBar
+                android:id="@+id/tube_dhuhr"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="false"
+                android:max="1000"
+                android:minHeight="0dp"
+                android:progressDrawable="@drawable/tube_prayer"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/name_dhuhr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="11sp"
+                    android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+
+                <TextView
+                    android:id="@+id/time_dhuhr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp">
+
+            <ProgressBar
+                android:id="@+id/tube_fajr"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="false"
+                android:max="1000"
+                android:minHeight="0dp"
+                android:progressDrawable="@drawable/tube_prayer"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/name_fajr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="11sp"
+                    android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+
+                <TextView
+                    android:id="@+id/time_fajr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+            </LinearLayout>
+        </FrameLayout>
+
+        </LinearLayout>
+
+        <!-- Row 4: Ramadan / Eid tube -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginLeft="2dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginRight="2dp"
+            android:layout_weight="1.15">
+
+            <ProgressBar
+                android:id="@+id/tube_ramadan"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="false"
+                android:max="1000"
+                android:minHeight="0dp"
+                android:progressDrawable="@drawable/tube_ramadan" />
+
+            <TextView
+                android:id="@+id/ramadan_text"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:textDirection="rtl"
+                android:textSize="12sp"
+                android:fontFamily="sans-serif-medium" android:textColor="@color/ink" android:includeFontPadding="false" android:singleLine="true" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>
